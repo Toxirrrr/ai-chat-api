@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Message {
+  id          String   @id @default(uuid()) @db.Uuid
+  userMessage String   @db.Text
+  aiResponse  String   @db.Text
+  isFavorite  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([isFavorite])
+}
